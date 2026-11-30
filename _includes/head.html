@@ -542,9 +542,11 @@
       // submittedFired/leadFired already reset per page load. NT_TALLY_FORM_ID
       // has not changed, and Tally field names above have not changed.
       // =====================================================================
-      var NT_TALLY_FORM_ID = 'Y5MMAN';
-      var loadedFired = false, submittedFired = false, leadFired = false;
-      var seenTallyPages = {}; // page-number dedupe set for Tally.FormPageView
+      // Keep events for the short inquiry and detailed RFQ independent.
+      var tallyForms = {
+        Y5MMAN: {name: 'tally_quote_form', pages: {}},
+        o9GqQP: {name: 'tally_short_inquiry', pages: {}}
+      };
 
       function nonPiiMeta() {
         // Explicitly enumerated allow-list of KEY NAMES only attaches to a
@@ -583,15 +585,22 @@
           try { msg = JSON.parse(msg); } catch (err) { return; }
         }
         if (!msg || typeof msg.event !== 'string') { return; }
-        // Mandatory form-identity filter -- see block comment above. Every
-        // lifecycle/conversion event payload Tally sends carries formId.
-        if (!msg.payload || msg.payload.formId !== NT_TALLY_FORM_ID) { return; }
+        if (e.origin !== 'https://tally.so' || !msg.payload) { return; }
+        var formId = msg.payload.formId;
+        if (!Object.prototype.hasOwnProperty.call(tallyForms, formId)) { return; }
+        var frames = document.querySelectorAll('iframe[data-tally-src]');
+        var fromMatchingFrame = Array.prototype.some.call(frames, function (frame) {
+          var embed = new URL(frame.getAttribute('data-tally-src'), document.baseURI);
+          return frame.contentWindow === e.source && embed.origin === e.origin && embed.pathname === '/embed/' + formId;
+        });
+        if (!fromMatchingFrame) { return; }
+        var form = tallyForms[formId];
 
         if (msg.event === 'Tally.FormLoaded') {
-          if (loadedFired) { return; }
-          loadedFired = true;
+          if (form.loaded) { return; }
+          form.loaded = true;
           track('tally_form_loaded', Object.assign({
-            event_category: 'engagement', form_name: 'tally_quote_form'
+            event_category: 'engagement', form_name: form.name
           }, nonPiiMeta()));
           return;
         }
@@ -604,12 +613,12 @@
           var pageNum = (typeof rawPage === 'number' && isFinite(rawPage) && rawPage >= 0)
             ? Math.floor(rawPage) : null;
           if (pageNum === null) { return; } // unrecognized shape -- don't guess
-          if (seenTallyPages[pageNum]) { return; } // already recorded this page number
-          seenTallyPages[pageNum] = true;
+          if (form.pages[pageNum]) { return; } // already recorded this page number
+          form.pages[pageNum] = true;
           // page_number is Tally's own non-PII payload field (an integer page
           // index), never respondent answer data.
           track('tally_form_page_view', Object.assign({
-            event_category: 'engagement', form_name: 'tally_quote_form',
+            event_category: 'engagement', form_name: form.name,
             page_number: pageNum
           }, nonPiiMeta()));
           return;
@@ -618,20 +627,20 @@
         if (msg.event === 'Tally.FormSubmitted') {
           // tally_form_submitted is a funnel-stage event distinct from, and
           // fired alongside, generate_lead -- see block comment above. Now
-          // guarded by submittedFired so a duplicated postMessage cannot
+          // guarded by form.submitted so a duplicated postMessage cannot
           // inflate this funnel stage either.
-          if (!submittedFired) {
-            submittedFired = true;
+          if (!form.submitted) {
+            form.submitted = true;
             track('tally_form_submitted', Object.assign({
-              event_category: 'conversion', form_name: 'tally_quote_form'
+              event_category: 'conversion', form_name: form.name
             }, nonPiiMeta()));
           }
 
-          if (leadFired) { return; } // duplicate-fire guard, unchanged behavior
-          leadFired = true;
+          if (form.lead) { return; } // duplicate-fire guard, unchanged behavior
+          form.lead = true;
           track('generate_lead', Object.assign({
             event_category: 'conversion',
-            form_name: 'tally_quote_form',
+            form_name: form.name,
             value: 1
           }, nonPiiMeta()));
         }

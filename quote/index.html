@@ -37,14 +37,15 @@ redirect_from:
     </div>
 
     <h1 class="text-4xl sm:text-5xl font-bold glow mb-5 fade-in">
-      Send Plans / Request a Quote
+      Tell us what you need
     </h1>
     <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-4 fade-in">
       Tell us what you need help with. Nova Titan Systems provides low-voltage, structured cabling, network infrastructure, wireless access point, security camera, access control cabling, and field technology support for commercial and public-sector clients.
     </p>
     <p class="text-base text-cyan-200 max-w-2xl mx-auto mb-4 fade-in">
-      RFQs, drawings, SOWs, and site photos welcome. Typical intake takes about 2 minutes.
+      Tell us where the job is and what you need done. A rough scope is enough to start.
     </p>
+    <p class="mb-4">Have drawings, specifications or a bid deadline? <a class="text-cyan-300 underline" href="#full-rfq">Open the full RFQ</a>.</p>
     <p class="text-sm text-gray-400 mb-2 fade-in">
       <i class="fas fa-map-marker-alt text-cyan-400 mr-1"></i>
       Serving Lubbock, West Texas, Midland/Odessa, Abilene, Amarillo, Big Spring, and surrounding areas.
@@ -58,32 +59,22 @@ redirect_from:
   </div>
 </section>
 
-<section class="content pb-10" aria-labelledby="quote-alternative">
-  <div class="max-w-3xl mx-auto px-6">
-    <h2 id="quote-alternative" class="text-lg font-semibold text-white mb-3">Choose how to send your project</h2>
-    <p class="text-gray-300 mb-3">Use the form below, <a class="text-cyan-300 underline" href="https://tally.so/r/Y5MMAN?cta=quote_fallback">open it directly</a>, <a class="text-cyan-300 underline" href="mailto:info@novatitan.net?subject=Project%20quote%20request">email your plans</a>, or <a class="text-cyan-300 underline" href="tel:+18063700624">call (806) 370-0624</a>.</p>
-    <p class="text-sm text-gray-400">Acknowledgment target: one business day. Pricing and scheduling follow scope and field-resource review.</p>
+<section class="content pb-10" aria-label="Short project inquiry">
+  <div class="max-w-3xl mx-auto px-4">
+    <iframe data-tally-src="https://tally.so/embed/o9GqQP?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+      loading="eager" width="100%" height="650" title="Send project details" style="border:0"></iframe>
+    <p class="text-gray-300"><a class="text-cyan-300 underline" data-tally-direct href="https://tally.so/r/o9GqQP">Open the short form directly</a>, <a class="text-cyan-300 underline" href="mailto:info@novatitan.net?subject=Project%20quote%20request">email your plans</a>, or <a class="text-cyan-300 underline" href="tel:+18063700624">call (806) 370-0624</a>.</p>
   </div>
 </section>
 
-<!-- TALLY FORM EMBED
-     LOADING DECISION (corrected 2026-08, PR #49 review): switched from
-     loading="lazy" to loading="eager" on THIS page ONLY. /quote/'s hero
-     above the fold is short (three brief paragraphs, no large media) and
-     the form IS the page's entire purpose -- there is nothing else for a
-     visitor to do here. Native lazy-loading defers the iframe request until
-     it nears the viewport, which on a page with a compact hero just adds
-     avoidable delay before the primary conversion surface appears,
-     especially on slower mobile connections. /contact/'s Tally embed is
-     intentionally left loading="lazy" -- that page has more content (hero,
-     CTA button, emergency banner) ahead of its form and is a secondary/dual
-     -purpose page, so deferring its iframe is still the safer default. -->
-<section class="content pb-12">
+<section id="full-rfq" class="content pb-12" aria-labelledby="full-rfq-heading">
   <div class="max-w-3xl mx-auto px-4">
-    <div class="card rounded-2xl p-2 sm:p-4 fade-in">
+    <h2 id="full-rfq-heading" class="text-2xl font-semibold mb-3">Full project RFQ</h2>
+    <p class="text-gray-300 mb-4"><a class="text-cyan-300 underline" data-tally-direct href="https://tally.so/r/Y5MMAN?cta=quote_fallback">Open the full RFQ directly</a>. We aim to acknowledge requests within one business day.</p>
+    <div class="card rounded-2xl p-2 sm:p-4">
       <iframe
         data-tally-src="https://tally.so/embed/Y5MMAN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        loading="eager"
+        loading="lazy"
         width="100%"
         height="800"
         frameborder="0"
@@ -120,6 +111,14 @@ redirect_from:
     // https://tally.so/help/hidden-fields
     var hiddenQS = window.NT_TALLY_HIDDEN_QS || '';
     if (hiddenQS) {
+      var attribution = new URLSearchParams(hiddenQS);
+      d.querySelectorAll('a[data-tally-direct]').forEach(function (link) {
+        var destination = new URL(link.href);
+        attribution.forEach(function (value, key) {
+          if (!destination.searchParams.has(key)) { destination.searchParams.set(key, value); }
+        });
+        link.href = destination.href;
+      });
       d.querySelectorAll('iframe[data-tally-src]').forEach(function (el) {
         var src = el.getAttribute('data-tally-src');
         if (src) { el.setAttribute('data-tally-src', src + '&' + hiddenQS); }
