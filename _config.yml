@@ -17,7 +17,6 @@ author:
   name: "Nova Titan Systems LLC"
   type: "Organization"
   url: "https://novatitan.net/about/"
-  twitter: "novatitan1"
 phone: "(806) 370-0624"
 email: "info@novatitan.net"
 
@@ -327,8 +326,6 @@ defaults:
       sitemap: false
 
 # SEO settings
-twitter:
-  username: novatitan1
 # PHASE 2 (2026-08) -- COMPANY PROFILES ONLY.
 # jekyll-seo-tag renders `social.links` into a SECOND, WebSite/Organization-level
 # `sameAs` array in the built output, independent of the hand-authored
@@ -343,6 +340,7 @@ social:
   links:
     - https://www.tiktok.com/@novatitan1
     - https://www.facebook.com/NovaTitanSystems/
+    - https://www.instagram.com/novatitansystems/
     - https://www.linkedin.com/company/novatitan/
 
 # Netlify CMS (optional - keep existing config)
