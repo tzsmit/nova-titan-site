@@ -9,14 +9,14 @@ jobs:
     # Ruby 3.2's locked protobuf extension does not build on Ubuntu 26.04.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.2'
           bundler-cache: true
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -48,7 +48,7 @@ jobs:
         run: python tools/check_accessibility_basics.py
 
       - name: Save built site for accessibility review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: accessibility-review-site
           path: _site/
@@ -64,6 +64,17 @@ jobs:
         run: |
           set -euo pipefail
 
+          # grep returns 1 for no match and 2 for a read error.
+          assert_absent() {
+            if grep "$@"; then
+              echo "Forbidden output found in ${!#}" >&2
+              return 1
+            else
+              local status=$?
+              if [[ $status -ne 1 ]]; then return "$status"; fi
+            fi
+          }
+
           echo "1. Homepage has exactly one canonical"
           test "$(grep -c 'rel="canonical"' _site/index.html)" = "1"
 
@@ -77,7 +88,7 @@ jobs:
 
           echo "4. robots.txt present and does NOT block /thank-you/"
           test -f _site/robots.txt
-          ! grep -qi 'Disallow: */thank-you' _site/robots.txt
+          assert_absent -qi 'Disallow: */thank-you' _site/robots.txt
 
           echo "5. Blog posts actually build (regression guard for *.md exclude bug)"
           test -d _site/blog/wifi-security
@@ -89,11 +100,11 @@ jobs:
           grep -q 'noindex' _site/thank-you/index.html
 
           echo "7. No empty aggregateRating"
-          ! grep -q '"ratingValue": ""' _site/testimonials/index.html
+          assert_absent -q '"ratingValue": ""' _site/testimonials/index.html
 
           echo "8. Legacy duplicate site tree must never be published"
           test ! -d _site/nova-titan-site
-          ! grep -q 'nova-titan-site' _site/sitemap.xml
+          assert_absent -q 'nova-titan-site' _site/sitemap.xml
 
           echo "9. Capability statement PDFs: one CONTENT, no stale divergence"
           # 2026-08 correction pass. The previous form of this gate asserted
