@@ -98,4 +98,46 @@ test('repeated enhancement is idempotent', () => {
   const first = enrich('https://tally.so/r/Y5MMAN?cta=quote_fallback', quotePage, context, {}, 'body');
   assert.equal(enrich(first, quotePage, context, {}, 'body'), first);
 });
+test('closet scope survives both site and landing context', () => {
+  const href = enrich('/quote/#nt-quote?cta=closet_survey&service=closet_survey&market=lubbock', servicePage, firstTouch, {}, 'body');
+  const get = landingContext(href);
+  assert.equal(get('service'),'closet_survey');
+  assert.equal(get('market'),'lubbock');
+  assert.equal(get('cta'),'closet_survey');
+});
+test('partner and buyer clicks stay separate and a double click counts once', () => {
+  const head = fs.readFileSync(path.join(__dirname, '../_includes/head.html'), 'utf8');
+  const start = head.indexOf('function alreadyFired(el)');
+  const end = head.indexOf('}, true);',start);
+  assert.ok(start>0 && end>start);
+  let handler;
+  const events=[];
+  vm.runInNewContext(head.slice(start,end+9), {
+    URL, DUP_WINDOW_MS:800, document:{addEventListener:(event,fn)=>{handler=fn}},
+    track:(name,detail)=>events.push([name,detail])
+  });
+  function click(href){
+    const attrs={href};
+    const link={getAttribute:k=>attrs[k],setAttribute:(k,v)=>{attrs[k]=v},closest:()=>null};
+    for(let i=0;i<2;i++)handler({target:{closest:()=>link}});
+  }
+  click('mailto:info@example.org?subject=Sub-List%20Request&body=project');
+  click('mailto:info@example.org?subject=Field%20partner%20availability');
+  click('mailto:info@example.org?subject=Project%20quote');
+  click('mailto:info@example.org?body=quote');
+  click('tel:+10000000000');
+  click('/quote/#nt-quote?cta=closet_survey&market=lubbock');
+  assert.deepEqual(events.map(e=>e[0]),['partner_email_click','partner_email_click','email_lead_click','email_click','phone_call_click','quote_request_click']);
+  assert.equal(events.at(-1)[1].request_type,'closet_survey');
+  assert.ok(!JSON.stringify(events).includes('example.org'));
+});
+test('contact hours align with weekly office closure and the urgent call link', () => {
+  const contact = fs.readFileSync(path.join(__dirname, '../contact/index.html'),'utf8');
+  const head = fs.readFileSync(path.join(__dirname, '../_includes/head.html'),'utf8');
+  assert.match(contact,/class="emergency-text"[\s\S]{1,160}href="tel:\+18063700624"/);
+  assert.match(contact,/id="sunday"[\s\S]{0,180}Closed/);
+  assert.match(contact,/id="friday"[\s\S]{0,180}8:00 AM - 5:00 PM/);
+  assert.match(head,/"dayOfWeek": "Friday"[\s\S]{0,90}"closes": "17:00"/);
+  assert.ok(!contact.includes('Available After 8:00 PM'));
+});
 console.log(`${count} quote-context cases passed; no network or form submission.`);
