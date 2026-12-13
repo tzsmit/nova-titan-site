@@ -112,7 +112,8 @@
          1. generate_lead ............. form actually submitted   (TRUE conv.)
          2. phone_call_click .......... tel: click
          3. schedule_click ............ Calendly open
-         4. email_lead_click .......... mailto with a sub-list/RFQ subject
+         4. email_lead_click .......... buyer RFQ or project mailto
+            partner_email_click ....... partner and subcontractor interest
          5. email_click ............... plain mailto (non-lead branch of #4)
          6. file_download ............. capability statement / PDF download
          7. quote_request_click ....... navigation to /quote/  (NOT a key event)
@@ -419,12 +420,11 @@
         // --- Email --------------------------------------------------------
         if (href.indexOf('mailto:') === 0) {
           if (alreadyFired(a)) { return; }
-          // A mailto carrying a prefilled RFQ/sub-list subject is a real lead
-          // intent, not a generic "contact us" click. Separate the two so the
-          // homepage sub-list CTA is not diluted by footer email links.
-          var isLead = /subject=/i.test(href) &&
-                       /(sub-?list|rfq|quote|bid|project|partner)/i.test(href);
-          track(isLead ? 'email_lead_click' : 'email_click', {
+          // Keep partner interest separate from buyer intent. Never transmit the subject.
+          var subject = new URL(href).searchParams.get('subject') || '';
+          var partner = /sub[ -]?list|partner|vendor|technician availability/i.test(subject);
+          var isLead = !partner && /rfq|quote|bid|project/i.test(subject);
+          track(partner ? 'partner_email_click' : isLead ? 'email_lead_click' : 'email_click', {
             event_category: isLead ? 'conversion' : 'engagement',
             link_text: label, surface: surface
           });
@@ -451,7 +451,8 @@
             href.indexOf('tally.so') !== -1) {
           if (alreadyFired(a)) { return; }
           track('quote_request_click', {
-            event_category: 'engagement', link_text: label, surface: surface
+            event_category: 'engagement', link_text: label, surface: surface,
+            request_type: /[?&]cta=closet_survey(?:&|$)/.test(href) ? 'closet_survey' : 'project'
           });
           return;
         }
