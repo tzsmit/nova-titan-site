@@ -12,7 +12,7 @@ keeps them separate.
 Branch order in head.html (must stay in sync):
   1. href starts with 'tel:'                -> phone_call_click
   2. href contains 'calendly.com'           -> schedule_click
-  3. href starts with 'mailto:'             -> email_lead_click | email_click
+  3. href starts with 'mailto:'             -> partner_email_click | email_lead_click | email_click
   4. href matches /\\.pdf($|\\?)/i           -> file_download
   5. href==='/quote/' | startswith('/quote/') | contains 'tally.so'
                                             -> quote_request_click
@@ -30,13 +30,15 @@ import os
 import re
 import sys
 import json
+from html import unescape
+from urllib.parse import urlsplit, parse_qs
 from collections import Counter, defaultdict
 
 SITE = '_site'
 
 ANCHOR = re.compile(r'<a\b[^>]*>', re.I)
 HREF = re.compile(r'href\s*=\s*"([^"]*)"', re.I)
-LEAD_SUBJ = re.compile(r'(sub-?list|rfq|quote|bid|project|partner)', re.I)
+LEAD_SUBJ = re.compile(r'(rfq|quote|bid|project)', re.I)
 
 
 def is_redirect_or_noindex(html):
@@ -59,7 +61,10 @@ def classify(href):
     if 'calendly.com' in h:
         return 'schedule_click'
     if h.startswith('mailto:'):
-        isLead = ('subject=' in h.lower()) and bool(LEAD_SUBJ.search(h))
+        subject = parse_qs(urlsplit(h).query).get('subject', [''])[0]
+        if re.search(r'sub[ -]?list|partner|vendor|technician availability', subject, re.I):
+            return 'partner_email_click'
+        isLead = bool(LEAD_SUBJ.search(subject))
         return 'email_lead_click' if isLead else 'email_click'
     if re.search(r'\.pdf(\?|$)', h, re.I):
         return 'file_download'
@@ -110,7 +115,7 @@ def main():
             if not m:
                 continue
             total_anchors += 1
-            href = m.group(1)
+            href = unescape(m.group(1))
             ev = classify(href)
             per_event[ev] += 1
             if content:
@@ -125,7 +130,7 @@ def main():
                     miss_examples[f'{nm} [{scope}]'].add(f'{href}  on {rel}')
 
     DIRECT = ['phone_call_click', 'schedule_click',
-              'email_lead_click', 'email_click', 'file_download']
+              'partner_email_click', 'email_lead_click', 'email_click', 'file_download']
     NAV = ['quote_request_click', 'contact_page_click']
 
     def block(title, counter):
