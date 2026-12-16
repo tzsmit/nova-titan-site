@@ -1,33 +1,6 @@
 name: IndexNow (post-deploy crawl notification)
 
-# --------------------------------------------------------------------------
-# PR #59 — AI Search Discovery / IndexNow / Crawl Measurement
-#
-# WHAT THIS IS: a best-effort notification to Bing's IndexNow protocol that
-# some subset of novatitan.net's PUBLIC, INDEXABLE pages changed, so Bing
-# (and IndexNow's other participating engines: Yandex, Naver, Seznam.cz,
-# Yep) can re-crawl sooner than their normal schedule. Bing's own index is
-# also a known upstream input to some AI answer engines (e.g. Copilot),
-# which is the sole reason this is in scope for the 2026 AI-search brief.
-#
-# WHAT THIS IS NOT:
-#   - This is NOT Google's indexing API. It has no effect on Google Search,
-#     AI Overviews, or AI Mode.
-#   - This does NOT directly notify OpenAI/ChatGPT. ChatGPT Search uses its
-#     own independent crawler (OAI-SearchBot); see INDEXNOW.md and §8/§9 of
-#     the governing brief for why no OAI-SearchBot-specific change was made.
-#
-# NON-NEGOTIABLE SAFETY REQUIREMENT (brief §6/§24):
-# IndexNow failure must NEVER fail the site deployment. This workflow is
-# ENTIRELY SEPARATE from both the Pages deployment and from the SEO QA hard
-# gate (seo-qa.yml) -- it triggers only AFTER GitHub Pages reports the
-# deployment as already complete, and every step that talks to the network
-# is `continue-on-error: true` as a second, redundant layer of protection on
-# top of tools/submit_indexnow.py's own internal try/except-and-exit-0
-# behavior. A red run of THIS workflow can never block a merge, a deploy,
-# or any other workflow.
-# --------------------------------------------------------------------------
-
+# Independent of Pages. Report failures here even when deployment succeeded.
 on:
   workflow_run:
     # PR #60 hotfix (2026-08, live-production-proven): `workflow_run.workflows`
@@ -66,8 +39,8 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.head_branch == 'main')
-    runs-on: ubuntu-latest
-    continue-on-error: true
+    # Match the working SEO QA runner for this locked Ruby bundle.
+    runs-on: ubuntu-24.04
     steps:
       # PR #59 REVIEW FOLLOW-UP (2026-08): checkout the EXACT SHA the
       # triggering deployment built, not the branch tip. `ref: main` here was
@@ -108,7 +81,7 @@ jobs:
           echo "before=$BEFORE" >> "$GITHUB_OUTPUT"
 
       - name: Submit changed URLs to IndexNow
-        continue-on-error: true
+        id: notify
         env:
           INDEXNOW_BEFORE_SHA: ${{ steps.shas.outputs.before }}
           INDEXNOW_AFTER_SHA: ${{ steps.shas.outputs.after }}
@@ -117,5 +90,4 @@ jobs:
       - name: Result note
         if: always()
         run: |
-          echo "IndexNow submission attempted. This workflow's outcome does" \
-               "not affect and was not affected by the site deployment."
+          echo "Notification step outcome: ${{ steps.notify.outcome }}. Check the URL count and HTTP receipt above. Indexing unverified." >> "$GITHUB_STEP_SUMMARY"

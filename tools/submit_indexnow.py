@@ -5,14 +5,8 @@ Post-deploy IndexNow submission for novatitan.net (PR #59).
 Intended invocation (see .github/workflows/indexnow.yml):
     python3 tools/submit_indexnow.py --before <sha> --after <sha>
 
-Behavior contract (per the PR #59 brief, §6/§24 -- non-negotiable):
-    * This script must NEVER cause the site deployment itself to fail.
-      It only ever runs in a SEPARATE, POST-deploy job/workflow, and that
-      workflow step is itself marked `continue-on-error: true` at the
-      GitHub Actions level as a second layer of protection. Within the
-      script, all network/HTTP failures are caught and logged, and the
-      script exits 0 in every case except a genuine local misconfiguration
-      it cannot safely proceed from (e.g. the key file is missing).
+This standalone run happens after Pages deployment. Fail this notification
+on build, sitemap, network or protocol errors without blocking publication.
     * It only ever submits URLs that are members of the already-hard-gated
       built sitemap.xml (see tools/indexnow_lib.py for the full guarantee
       chain). It never submits amazon-security / va-healthcare / dyess-afb
@@ -134,14 +128,13 @@ def submit_batch(key: str, key_filename: str, urls: list[str]) -> bool:
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             log(f"submitted {len(urls)} URL(s); response status {resp.status}")
-            return True
+            return resp.status in (200, 202)
     except urllib.error.HTTPError as e:
         # Documented IndexNow response codes: 200 OK, 202 Accepted,
         # 400 Bad request, 403 Forbidden (key invalid/mismatched),
         # 422 Unprocessable (host mismatch / not verified),
         # 429 Too Many Requests.
-        body = e.read().decode("utf-8", errors="ignore") if e.fp else ""
-        log(f"WARNING: IndexNow HTTP {e.code}: {body[:500]}")
+        log(f"IndexNow HTTP {e.code}")
         return False
     except urllib.error.URLError as e:
         log(f"WARNING: IndexNow network error: {e}")
@@ -161,16 +154,13 @@ def main() -> int:
 
     key_info = find_key_file()
     if key_info is None:
-        # Local misconfiguration (key file missing/invalid). This is the
-        # ONE case allowed to exit non-zero, and even then only within this
-        # standalone post-deploy job -- never inside the deploy itself.
         return 1
     key, key_filename = key_info
 
     sitemap_urls = get_sitemap_urls()
     if not sitemap_urls:
-        log("no sitemap URLs available; nothing to do. Exiting cleanly.")
-        return 0
+        log("ERROR: missing or empty sitemap")
+        return 1
 
     changed_files = get_changed_files(args.before, args.after)
     log(f"changed files ({len(changed_files)}): {changed_files[:20]}")
@@ -187,16 +177,8 @@ def main() -> int:
         log("dry-run mode; not calling IndexNow.")
         return 0
 
-    ok = submit_batch(key, key_filename, urls)
-    if not ok:
-        log("IndexNow submission failed/degraded -- exiting 0 by design "
-            "(this must never fail the calling workflow or deployment).")
-    return 0
+    return 0 if submit_batch(key, key_filename, urls) else 1
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except Exception as e:  # noqa: BLE001 -- last-resort safety net
-        log(f"UNEXPECTED ERROR (swallowed by design): {e}")
-        sys.exit(0)
+    sys.exit(main())
