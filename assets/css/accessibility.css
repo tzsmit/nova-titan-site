@@ -33,3 +33,14 @@ footer .text-gray-500, footer .text-gray-600 { color: #9ca3af; }
   }
   html { scroll-behavior: auto !important; }
 }
+
+main,footer { overflow-wrap:anywhere; }
+main img { max-width:100%; }
+main .btn-grad { white-space:normal; text-align:center; }
+footer .legal-footer-links a { display:inline-flex; align-items:center; min-height:32px; }
+@media (max-width: 420px) {
+  main :is(h1,h1 span) { font-size:clamp(1.75rem,8.5vw,2.25rem); line-height:1.16; }
+  main .grid > *,main .flex > * { min-width:0; }
+  main :is(a,button) { max-width:100%; }
+  main table { display:block; max-width:100%; overflow-x:auto; }
+}

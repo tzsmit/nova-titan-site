@@ -2,7 +2,7 @@
 # contacts, individual credentials or Person/founder metadata. Use info@novatitan.net.
 # Site Settings
 title: "Nova Titan Systems"
-description: "Nova Titan Systems LLC — Division 27/28 low-voltage subcontractor serving West Texas, Houston, and DFW. Structured cabling, access control, security cameras, and Division 28 fire alarm rough-in coordination (regulated FA work by licensed TX partners at award). SAM.gov active."
+description: "Commercial structured cabling, site surveys and recurring field support from Lubbock. Scope and coverage confirmed per project."
 url: "https://novatitan.net"
 baseurl: ""   # root - no subdirectory
 
@@ -148,6 +148,106 @@ collections:
 # NOTE: do NOT use a blanket "*.md" exclude — it also excludes _posts/*.md
 # and silently prevents blog posts from building (SEO audit 2026-07).
 exclude:
+  # Hold unverified jobs and unselected variants outside the public build.
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-retail-payment-device-mount-400.webp
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-retail-payment-device-mount.jpg
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-retail-payment-device-mount.webp
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-cabinet-pathway-400.webp
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-cabinet-pathway.jpg
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-cabinet-pathway.webp
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-spare-cable-400.webp
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-spare-cable.jpg
+  - assets/images/work/brownwood-retail/nova-titan-brownwood-telecom-spare-cable.webp
+  - assets/images/work/commercial-facility-site-survey-west-texas.jpg
+  - assets/images/work/commercial-facility-site-survey-west-texas.webp
+  - assets/images/work/commercial-warehouse-low-voltage-infrastructure-01.jpg
+  - assets/images/work/commercial-warehouse-low-voltage-infrastructure-01.webp
+  - assets/images/work/commercial-warehouse-low-voltage-infrastructure-02.jpg
+  - assets/images/work/commercial-warehouse-low-voltage-infrastructure-02.webp
+  - assets/images/work/empty-rack-staging-commercial-installation.jpg
+  - assets/images/work/empty-rack-staging-commercial-installation.webp
+  - assets/images/work/enterprise-wireless-access-point-installation.jpg
+  - assets/images/work/enterprise-wireless-access-point-installation.webp
+  - assets/images/work/network-rack-commercial-equipment-install.jpg
+  - assets/images/work/network-rack-commercial-equipment-install.webp
+  - assets/images/work/nova-titan-audio-network-rack-fortinet-fortiswitch-crown-amp-01.jpg
+  - assets/images/work/nova-titan-audio-network-rack-fortinet-fortiswitch-crown-amp-01.webp
+  - assets/images/work/nova-titan-commercial-cctv-network-rack-white-cabling-west-texas-01.jpg
+  - assets/images/work/nova-titan-commercial-cctv-network-rack-white-cabling-west-texas-01.webp
+  - assets/images/work/nova-titan-commercial-facility-site-survey-west-texas-01.jpg
+  - assets/images/work/nova-titan-commercial-facility-site-survey-west-texas-01.webp
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-01-480.webp
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-01-800.webp
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-01.jpg
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-01.webp
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-02.jpg
+  - assets/images/work/nova-titan-commercial-low-voltage-warehouse-west-texas-02.webp
+  - assets/images/work/nova-titan-commercial-network-rack-att-velocity-bandwidth-manager-west-texas-01.jpg
+  - assets/images/work/nova-titan-commercial-network-rack-att-velocity-bandwidth-manager-west-texas-01.webp
+  - assets/images/work/nova-titan-commercial-network-rack-low-voltage-lubbock-tx-01-480.webp
+  - assets/images/work/nova-titan-commercial-network-rack-low-voltage-lubbock-tx-01-800.webp
+  - assets/images/work/nova-titan-commercial-network-rack-low-voltage-lubbock-tx-01.jpg
+  - assets/images/work/nova-titan-commercial-network-rack-low-voltage-lubbock-tx-01.webp
+  - assets/images/work/nova-titan-commercial-nvr-poe-switch-rack-hikvision-lorex-west-texas-01.jpg
+  - assets/images/work/nova-titan-commercial-nvr-poe-switch-rack-hikvision-lorex-west-texas-01.webp
+  - assets/images/work/nova-titan-complex-mdf-bas-rack-conduit-cabling-west-texas-01.jpg
+  - assets/images/work/nova-titan-complex-mdf-bas-rack-conduit-cabling-west-texas-01.webp
+  - assets/images/work/nova-titan-cradlepoint-fortinet-wan-failover-rack-west-texas-01.jpg
+  - assets/images/work/nova-titan-cradlepoint-fortinet-wan-failover-rack-west-texas-01.webp
+  - assets/images/work/nova-titan-dell-server-rack-pdu-storage-cabling-west-texas-01.jpg
+  - assets/images/work/nova-titan-dell-server-rack-pdu-storage-cabling-west-texas-01.webp
+  - assets/images/work/nova-titan-dual-fortinet-firewalls-cradlepoint-wan-failover-01.jpg
+  - assets/images/work/nova-titan-dual-fortinet-firewalls-cradlepoint-wan-failover-01.webp
+  - assets/images/work/nova-titan-empty-rack-staging-commercial-installation-west-texas-01.jpg
+  - assets/images/work/nova-titan-empty-rack-staging-commercial-installation-west-texas-01.webp
+  - assets/images/work/nova-titan-enterprise-wireless-ap-commercial-lubbock-tx-01-480.webp
+  - assets/images/work/nova-titan-enterprise-wireless-ap-commercial-lubbock-tx-01-800.webp
+  - assets/images/work/nova-titan-enterprise-wireless-ap-commercial-lubbock-tx-01.jpg
+  - assets/images/work/nova-titan-enterprise-wireless-ap-commercial-lubbock-tx-01.webp
+  - assets/images/work/nova-titan-fiber-ont-wall-mount-commercial-network-support-01.jpg
+  - assets/images/work/nova-titan-fiber-ont-wall-mount-commercial-network-support-01.webp
+  - assets/images/work/nova-titan-fortigate-40f-commercial-firewall-closeup-west-texas-01.jpg
+  - assets/images/work/nova-titan-fortigate-40f-commercial-firewall-closeup-west-texas-01.webp
+  - assets/images/work/nova-titan-fortigate-fortiswitch-eaton-ups-commercial-rack-01.jpg
+  - assets/images/work/nova-titan-fortigate-fortiswitch-eaton-ups-commercial-rack-01.webp
+  - assets/images/work/nova-titan-fortinet-firewall-cisco-router-commercial-rack-01.jpg
+  - assets/images/work/nova-titan-fortinet-firewall-cisco-router-commercial-rack-01.webp
+  - assets/images/work/nova-titan-fortinet-fortiswitch-commercial-rack-patch-panel-west-texas-01.jpg
+  - assets/images/work/nova-titan-fortinet-fortiswitch-commercial-rack-patch-panel-west-texas-01.webp
+  - assets/images/work/nova-titan-fortinet-wireless-access-point-ceiling-mount-01.jpg
+  - assets/images/work/nova-titan-fortinet-wireless-access-point-ceiling-mount-01.webp
+  - assets/images/work/nova-titan-full-dell-server-rack-after-install-west-texas-01.jpg
+  - assets/images/work/nova-titan-full-dell-server-rack-after-install-west-texas-01.webp
+  - assets/images/work/nova-titan-labeled-pdu-fortinet-fortiswitch-amp-rack-closeup-01.jpg
+  - assets/images/work/nova-titan-labeled-pdu-fortinet-fortiswitch-amp-rack-closeup-01.webp
+  - assets/images/work/nova-titan-low-voltage-cable-bundle-wall-pathway-west-texas-01.jpg
+  - assets/images/work/nova-titan-low-voltage-cable-bundle-wall-pathway-west-texas-01.webp
+  - assets/images/work/nova-titan-network-speedtest-verification-cisco-equipment-01.jpg
+  - assets/images/work/nova-titan-network-speedtest-verification-cisco-equipment-01.webp
+  - assets/images/work/nova-titan-raycom-power-distribution-cisco-telecom-rack-01.jpg
+  - assets/images/work/nova-titan-raycom-power-distribution-cisco-telecom-rack-01.webp
+  - assets/images/work/nova-titan-rooftop-wireless-camera-mount-cabling-west-texas-01.jpg
+  - assets/images/work/nova-titan-rooftop-wireless-camera-mount-cabling-west-texas-01.webp
+  - assets/images/work/nova-titan-server-room-entry-mdf-commercial-network-support-01.jpg
+  - assets/images/work/nova-titan-server-room-entry-mdf-commercial-network-support-01.webp
+  - assets/images/work/nova-titan-starlink-rooftop-dish-mount-commercial-wireless-01.jpg
+  - assets/images/work/nova-titan-starlink-rooftop-dish-mount-commercial-wireless-01.webp
+  - assets/images/work/nova-titan-starlink-rooftop-mount-aerial-view-west-texas-01.jpg
+  - assets/images/work/nova-titan-starlink-rooftop-mount-aerial-view-west-texas-01.webp
+  - assets/images/work/nova-titan-starlink-rooftop-mount-field-installation-lubbock-tx-01.jpg
+  - assets/images/work/nova-titan-starlink-rooftop-mount-field-installation-lubbock-tx-01.webp
+  - assets/images/work/nova-titan-starlink-rooftop-parapet-mount-west-texas-01.jpg
+  - assets/images/work/nova-titan-starlink-rooftop-parapet-mount-west-texas-01.webp
+  - assets/images/work/nova-titan-starlink-wireless-site-survey-commercial-west-texas-01-480.webp
+  - assets/images/work/nova-titan-starlink-wireless-site-survey-commercial-west-texas-01-800.webp
+  - assets/images/work/nova-titan-starlink-wireless-site-survey-commercial-west-texas-01.jpg
+  - assets/images/work/nova-titan-starlink-wireless-site-survey-commercial-west-texas-01.webp
+  - assets/images/work/nova-titan-structured-cabling-blue-cat6-patch-panel-rack-west-texas-01.jpg
+  - assets/images/work/nova-titan-structured-cabling-blue-cat6-patch-panel-rack-west-texas-01.webp
+  - assets/images/work/starlink-commercial-wireless-site-survey.jpg
+  - assets/images/work/starlink-commercial-wireless-site-survey.webp
+  - assets/images/work/starlink-rooftop-mount-field-installation.jpg
+  - assets/images/work/starlink-rooftop-mount-field-installation.webp
   # Private previews and release documentation must not reach production.
   - _preview
   - BROWNWOOD_PUBLICATION.md

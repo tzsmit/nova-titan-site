@@ -241,7 +241,7 @@
   # 5959515 already present below. Narrowed to the single documented
   # engagement -- prior "nationwide"/"multi-site" framing was drafted
   # narrative, not evidenced, and has been removed.
-  publish_status: "published"
+  publish_status: "pending_company_evidence"
   title: "Restaurant Network Stack Deployment"
   subtitle: "Field Execution for 7 BREW Through Granite Telecommunications"
   client: "Granite Telecommunications (Prime Contractor)"
@@ -393,7 +393,7 @@
   # assignments: 2025-11-04, 11-05, 11-06 (x2), 11-20, 12-02, 12-12, 12-18,
   # 12-22. Midland and Odessa are dropped because those cities only appear
   # in pre-formation records (2025-05-08 Odessa, 2025-09-08 Midland).
-  publish_status: "published"
+  publish_status: "pending_company_evidence"
   title: "Field Service Support for Commercial Retail Operations"
   subtitle: "Smart Hands Assignments for Office Depot Through AVASO Technology Solutions"
   client: "AVASO Technology Solutions Inc (Prime Contractor)"
@@ -459,7 +459,7 @@
   # below were drafted narrative, not evidenced -- narrowed to the single
   # documented LAN migration. The Spectrum contract numbers previously in
   # technical_specs had no authoritative source and have been removed.
-  publish_status: "published"
+  publish_status: "pending_company_evidence"
   title: "LAN Migration for Commercial Supply Facility"
   subtitle: "Network Field Execution for ABC Supply Through ASD / Spectrum"
   client: "ASD (Applied System Designs) / Spectrum"

@@ -53,7 +53,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-R8DZFXDCNV');
+    gtag('config', 'G-R8DZFXDCNV', {page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0]});
 
     /* =====================================================================
        LEAD ATTRIBUTION LAYER  (§20 — 2026-08 audit)
@@ -170,7 +170,7 @@
       function track(name, params) {
         params = params || {};
         params.page_path = window.location.pathname;
-        params.page_location = window.location.href;
+        params.page_location = window.location.origin + window.location.pathname;
         try { gtag('event', name, params); } catch (e) {}
         // Mirror to Plausible. The stub above guarantees this is always callable,
         // so events fired before script.js loads are queued and replayed rather

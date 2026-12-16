@@ -1,9 +1,7 @@
-# Testimonial Aggregate Statistics
-# NOTE: Keep these in sync with _data/testimonials.yml (currently 6 reviews)
-total_reviews: 6
-average_rating: 4.7
-five_star: 4
-four_star: 2
+total_reviews: 1
+average_rating: 5
+five_star: 1
+four_star: 0
 google_reviews: 1
-workmarket_reviews: 5
-verified_reviews: 6
+workmarket_reviews: 0
+verified_reviews: 1

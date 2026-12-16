@@ -51,3 +51,16 @@ for held_path in ['case-studies/brownwood-retail-network-system-set', 'assets/im
     if re.search(r'^\s+-\s+'+re.escape(held_path)+r'\s*$',config,re.M):
         assert not (root/held_path).exists(),held_path
 print(f'{checked} content pages: unique metadata, one canonical and valid JSON-LD; {len(faq["mainEntity"])} FAQ answers match visible text; {len(intake)} service intake sections pass; configured publication exclusions honored.')
+# Public portfolio is a reviewed release. Date alone cannot assign an individual's work to the company.
+import hashlib
+work = root / 'assets/images/work'
+allowed = sorted(p.relative_to(root).as_posix() for p in work.rglob('*') if p.is_file())
+release = ''.join(x + ':' + hashlib.sha256((root/x).read_bytes()).hexdigest() + '\n' for x in allowed)
+assert hashlib.sha256(release.encode()).hexdigest() == 'e0bc2a3f7cbce73197b4e9ec638f7e8dfefbad7145cf19bd13cc6e6d584e4126', "Review job, rights and permitted derivatives before changing the gallery"
+for path in root.rglob('*.html'):
+    html = re.sub(r'<!--.*?-->', '', path.read_text(encoding='utf8'), flags=re.S)
+    assert not re.search(r'workmarket|7 brew|abc supply|office depot',html,re.I), path
+    for ref in re.findall(r'/assets/images/work/[\w./-]+',html):
+        assert ref[1:] in allowed,(path,ref)
+assert 'service=recurring_site_support' in (root/'services/recurring-site-support/index.html').read_text(encoding='utf8')
+print(f'{len(allowed)} reviewed image variants. Portfolio and recurring support checks passed.')

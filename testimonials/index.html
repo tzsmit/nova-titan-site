@@ -1,123 +1,17 @@
 ---
 layout: default
-title: "Field Service Reviews from Google and WorkMarket | Nova Titan Systems"
-description: "Read Google and WorkMarket feedback on Nova Titan Systems’ field work. See the review source, date and comments where available."
+title: "Customer feedback | Nova Titan Systems"
+description: "One customer’s experience with Nova Titan Systems. For a closer look at field delivery, see the documented project below."
 ---
-  <!-- HERO -->
-  <section class="content pt-32 pb-14">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <h1 class="text-4xl sm:text-6xl font-bold glow mb-6">
-          <span class="text-cyan-300">Field service reviews</span><br>
-          <span class="text-3xl text-green-300">Google and WorkMarket feedback</span>
-        </h1>
-        <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-6">
-          Documented customer and field-service platform feedback associated with post-formation Nova Titan work.
-        </p>
-        <div class="flex justify-center items-center gap-8 text-sm">
-          <div>
-            <div class="text-4xl font-bold text-green-300 mb-1">{{ site.data.testimonials_stats.average_rating }}<span class="text-2xl">/5</span></div>
-            <div class="text-gray-400">Average Rating</div>
-          </div>
-          <div>
-            <div class="text-4xl font-bold text-cyan-300 mb-1">{{ site.data.testimonials_stats.total_reviews }}</div>
-            <div class="text-gray-400">Documented Reviews</div>
-          </div>
-          <div>
-            <div class="text-4xl font-bold text-purple-300 mb-1">Google + WorkMarket</div>
-            <div class="text-gray-400">Sources</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS GRID -->
-  <section class="content py-12">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <!-- Review Source Tabs -->
-      <div class="flex justify-center gap-4 mb-8 flex-wrap">
-        <span class="px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 rounded-lg text-cyan-300 text-sm">
-          <i class="fab fa-google mr-2"></i>Google Reviews ({{ site.data.testimonials_stats.google_reviews }})
-        </span>
-        <span class="px-4 py-2 bg-purple-400/10 border border-purple-400/30 rounded-lg text-purple-300 text-sm">
-          <i class="fas fa-briefcase mr-2"></i>WorkMarket ({{ site.data.testimonials_stats.workmarket_reviews }})
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        {% for testimonial in site.data.testimonials limit:12 %}
-          {% if testimonial.name %}
-        <!-- {{ testimonial.source }} Review -->
-        <article class="card testimonial-card rounded-xl p-8">
-          <div class="stars mb-4">
-            {% if testimonial.rating == 5 %}
-              <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
-            {% elsif testimonial.rating == 4 %}
-              <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="far fa-star text-gray-400"></i>
-            {% else %}
-              <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="far fa-star text-gray-400"></i><i class="far fa-star text-gray-400"></i>
-            {% endif %}
-          </div>
-          <blockquote class="text-gray-300 mb-6 leading-relaxed italic">
-            "{{ testimonial.review }}"
-          </blockquote>
-          <div class="border-t border-gray-700 pt-4">
-            <div class="font-semibold {% cycle 'text-cyan-300', 'text-green-300', 'text-purple-300' %}">{{ testimonial.name }}</div>
-            <div class="text-sm text-gray-400">{{ testimonial.role }}{% if testimonial.location %}, {{ testimonial.location }}{% endif %}</div>
-            {% if testimonial.job_type %}
-            <div class="text-xs text-gray-500 mt-1">{{ testimonial.job_type }}</div>
-            {% endif %}
-            <div class="text-xs text-gray-500 mt-2 flex items-center justify-between">
-              <span>
-                {% if testimonial.verified %}
-                <i class="fas fa-check-circle text-green-400 mr-1"></i>Verified {{ testimonial.source }}
-                {% endif %}
-              </span>
-              {% if testimonial.date %}
-              <span class="text-gray-600">{{ testimonial.date }}</span>
-              {% endif %}
-            </div>
-          </div>
-        </article>
-          {% endif %}
-        {% endfor %}
-      </div>
-
-      <!-- See More CTA -->
-      <div class="text-center mt-12">
-        <p class="text-gray-400 mb-4">Ready to experience the Nova Titan difference?</p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href="/quote/" class="btn-grad text-gray-900 font-semibold py-3 px-8 rounded-lg">Request a Quote</a>
-          <a href="/services/" class="px-8 py-3 rounded-lg border border-cyan-400/40 hover:bg-cyan-400/10 transition-all">View Our Solutions</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERNAL LINKS -->
-  <section class="content py-12 bg-gray-900/50">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-      <h2 class="text-2xl font-bold glow mb-8">Explore More</h2>
-      <div class="grid md:grid-cols-4 gap-4 text-sm">
-        <a href="/services/" class="card rounded-lg p-4 hover:border-cyan-400">
-          <i class="fas fa-tools text-cyan-400 text-2xl mb-2"></i>
-          <div class="font-semibold">Our Solutions</div>
-        </a>
-        <a href="/case-studies/" class="card rounded-lg p-4 hover:border-green-400">
-          <i class="fas fa-clipboard-list text-green-400 text-2xl mb-2"></i>
-          <div class="font-semibold">Case Studies</div>
-        </a>
-        <a href="/blog/" class="card rounded-lg p-4 hover:border-purple-400">
-          <i class="fas fa-blog text-purple-400 text-2xl mb-2"></i>
-          <div class="font-semibold">Tech Blog</div>
-        </a>
-        <a href="/contact/" class="card rounded-lg p-4 hover:border-orange-400">
-          <i class="fas fa-envelope text-orange-400 text-2xl mb-2"></i>
-          <div class="font-semibold">Contact Us</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
+<section class="content pt-32 pb-14">
+  <div class="max-w-7xl mx-auto px-6">
+    <h1 class="text-4xl sm:text-5xl font-bold text-cyan-300 mb-6">Customer feedback</h1>
+    <p class="text-gray-300 max-w-3xl text-lg mb-6">One customer’s experience with Nova Titan Systems. For a closer look at field delivery, see the documented project below.</p>
+    {% for review in site.data.testimonials %}{% if review.source == 'Google' %}
+<figure class="card rounded-xl p-6 max-w-3xl">
+  <blockquote class="text-xl text-white mb-4">{{ review.review | escape }}</blockquote>
+  <figcaption class="text-cyan-300">{{ review.source | escape }} review · {{ review.date | append: "-01" | date: "%B %Y" }} · {{ review.rating }} out of 5</figcaption>
+</figure>{% endif %}{% endfor %}
+<p class="mt-6"><a class="text-cyan-300 underline" href="/case-studies/">See our field work and project responsibilities →</a></p>
+  </div>
+</section>

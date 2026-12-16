@@ -1,8 +1,3 @@
-# Nova Titan Systems - Real Client Testimonials
-# Sources: Google Reviews, WorkMarket
-# Only post-formation (2025-09-16) reviews with unambiguous dates are included.
-
-# Google Reviews (5-star ratings)
 - name: "Recent Client"
   role: "Google Review"
   location: "West Texas"
@@ -11,58 +6,3 @@
   date: "2025-10"
   review: "If you don't use this company, you've made a foolish choice. They are professional, affordable, and they don't cut corners!"
   verified: true
-
-# WorkMarket Reviews (Field Service Platform)
-- name: "Geeks On Site"
-  role: "Client - Computer Tech Residential"
-  location: "Residential Service"
-  rating: 5
-  source: "WorkMarket"
-  date: "2025-09-18"
-  review: "Excellent overall performance. Outstanding quality, professionalism, and communication for residential computer tech support (HP Desktop W10)."
-  verified: true
-  job_type: "Computer Tech (HP Desktop W10) - Residential"
-
-- name: "ASD"
-  role: "Client - LAN Migration"
-  location: "Commercial Service"
-  rating: 5
-  source: "WorkMarket"
-  date: "2025-09-26"
-  review: "Excellent service for LAN Migration with hard start time requirements. Perfect execution on quality, professionalism, and communication. Completed multiple LAN migration projects with excellence."
-  verified: true
-  job_type: "LAN Migration - Hard Start Time"
-
-- name: "Granite Telecommunications"
-  role: "Client - Network Stack"
-  location: "7 BREW Location"
-  rating: 4
-  source: "WorkMarket"
-  date: "2025-10-02"
-  review: "Satisfied with network stack installation for 7 BREW sb154. Good quality, professionalism, and communication."
-  verified: true
-  job_type: "7 BREW - sb154 - Network Stack Installation"
-
-- name: "Medeco"
-  role: "Client - Cabinet Repair"
-  location: "Walmart Location"
-  rating: 5
-  source: "WorkMarket"
-  date: "2025-10-10"
-  review: "Excellent service for slide latch replacement on Walmart Medeco SPC Key Cabinet. Outstanding quality, professionalism, and communication."
-  verified: true
-  job_type: "Slide Latch Replacement - Walmart Medeco SPC Key Cabinet"
-
-- name: "Granite Telecommunications"
-  role: "Client - Edge Boot Swap"
-  location: "Commercial Service"
-  rating: 4
-  source: "WorkMarket"
-  date: "2025-10-29"
-  review: "Satisfied with edge boot swap for laptop and console cable requirement. Good quality, professionalism, and communication."
-  verified: true
-  job_type: "Edge Boot Swap - Laptop and Console Cable Required"
-
-# Aggregate Statistics (stored separately to avoid YAML list/map mixing)
-# Note: These stats are calculated from the reviews above
-# To use in templates, access via site.data.testimonials_stats instead
